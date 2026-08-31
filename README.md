@@ -19,8 +19,8 @@ antialiased text. All drawing operations can be transformed by any affine
 transformation, such as scaling, rotating, or shearing.
 
 This library is loaded from the
-[`cl-cffi-gtk4`](https://github.com/crategus/cl-cffi-gtk4) library for a Lisp
-binding to GTK 4 and the [`cl-cffi-gtk3`](https://github.com/crategus/cl-cffi-gtk3)
+[`cl-cffi-gtk4`](https://codeberg.org/crategus/cl-cffi-gtk4) library for a Lisp
+binding to GTK 4 and the [`cl-cffi-gtk3`](https://codeberg.org/crategus/cl-cffi-gtk3)
 library for a Lisp binding to GTK 3.
 
 ### License

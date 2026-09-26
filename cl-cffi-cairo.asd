@@ -1,7 +1,7 @@
 ;;; ----------------------------------------------------------------------------
 ;;; cl-cffi-cairo.asd
 ;;;
-;;; Copyright (C) 2012 - 2025 Dieter Kaiser
+;;; Copyright (C) 2012 - 2026 Dieter Kaiser
 ;;;
 ;;; Permission is hereby granted, free of charge, to any person obtaining a
 ;;; copy of this software and associated documentation files (the "Software"),
@@ -24,73 +24,65 @@
 
 (defsystem :cl-cffi-cairo
   :name "cl-cffi-cairo"
-  :version "0.6.0"
+  :description "The cl-cffi-cairo library is a Lisp binding to Cairo."
+  :version "0.9.0"
   :author  "Dieter Kaiser"
   :license "MIT"
   :components
   ((:module src
     :serial t
-    :components
-    ((:file "cairo.package")
-     (:file "cairo.init")
-
-     ;; Utilities
-     (:file "cairo.version")
-     (:file "cairo.status")
-     (:file "cairo.matrix")
-     (:file "cairo.types")
-
-     ;; Enumerations
-     (:file "cairo.enumerations")
-
-     ;; Fonts
-     (:file "cairo.font-options")
-     (:file "cairo.font-face")
-     (:file "cairo.scaled-font")
-
-     ;; Surfaces
-     (:file "cairo.device")
-     (:file "cairo.surface")
-     (:file "cairo.image-surface")
-     (:file "cairo.png-surface")
-     (:file "cairo.pdf-surface")
-     (:file "cairo.ps-surface")
-     (:file "cairo.recording-surface")
-     (:file "cairo.svg-surface")
-     (:file "cairo.script-surface")
-
-     ;; Drawing
-     (:file "cairo.pattern")
-     (:file "cairo.region")
-     (:file "cairo.context")
-     (:file "cairo.transformation")
-     (:file "cairo.text")
-     (:file "cairo.path")
-    )))
+    :components ((:file "cairo.package")
+                 (:file "cairo.init")
+                 ;; Utilities
+                 (:file "cairo.version")
+                 (:file "cairo.status")
+                 (:file "cairo.matrix")
+                 (:file "cairo.types")
+                 ;; Enumerations
+                 (:file "cairo.enumerations")
+                 ;; Fonts
+                 (:file "cairo.font-options")
+                 (:file "cairo.font-face")
+                 (:file "cairo.scaled-font")
+                 ;; Surfaces
+                 (:file "cairo.device")
+                 (:file "cairo.surface")
+                 (:file "cairo.image-surface")
+                 (:file "cairo.png-surface")
+                 (:file "cairo.pdf-surface")
+                 (:file "cairo.ps-surface")
+                 (:file "cairo.recording-surface")
+                 (:file "cairo.svg-surface")
+                 (:file "cairo.script-surface")
+                 ;; Drawing
+                 (:file "cairo.pattern")
+                 (:file "cairo.region")
+                 (:file "cairo.context")
+                 (:file "cairo.transformation")
+                 (:file "cairo.text")
+                 (:file "cairo.path"))))
   :in-order-to ((asdf:test-op (test-op "cl-cffi-cairo/test")))
   :depends-on (:iterate :cffi))
 
-;; Definine a test operation for the library
+;; Define a test operation for the library
 
 (defsystem :cl-cffi-cairo/test
   :name "cl-cffi-cairo/test"
-  :version "0.6.0"
+  :description "The test suite for the cl-cffi-cairo library."
+  :version "0.9.0"
   :author  "Dieter Kaiser"
   :license "MIT"
   :pathname "test/"
-  :serial t
+  :serial nil
   :components ((:file "rtest-cairo")
-
                ;; Utilities
                (:file "rtest-cairo-version")
                (:file "rtest-cairo-status")
                (:file "rtest-cairo-matrix")
-
                ;; Fonts
                (:file "rtest-cairo-font-options")
                (:file "rtest-cairo-font-face")
                (:file "rtest-cairo-scaled-font")
-
                ;; Surfaces
                (:file "rtest-cairo-device")
                (:file "rtest-cairo-surface")
@@ -101,7 +93,6 @@
                (:file "rtest-cairo-recording-surface")
                (:file "rtest-cairo-script-surface")
                (:file "rtest-cairo-svg-surface")
-
                ;; Drawing
                (:file "rtest-cairo-pattern")
                (:file "rtest-cairo-region")
@@ -109,10 +100,9 @@
                (:file "rtest-cairo-transformation")
                (:file "rtest-cairo-text")
                (:file "rtest-cairo-path"))
-  :perform
-  (test-op (o c)
-    (uiop:symbol-call :fiveam :run!
-                      (uiop:find-symbol* :cairo-suite :cairo-test)))
-  :depends-on (:cl-cffi-cairo :fiveam))
+  :perform (test-op (o c)
+               (uiop:symbol-call :fiveam :run!
+                                 (uiop:find-symbol* :cairo-suite :cairo-test)))
+  :depends-on (:cl-cffi-cairo :cl-cffi-glib/test :fiveam))
 
 ;;; --- End of file cl-cffi-cairo.asd ------------------------------------------

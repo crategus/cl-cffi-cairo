@@ -182,7 +182,7 @@
 ;;;     cairo_surface_get_device
 
 (test cairo-surface-device.1
-  (let ((path (sys-path "out/output.script"))
+  (let ((path (glib-sys:sys-path "test/out/output.script"))
         (device nil)
         (surface nil))
     (is (cffi:pointerp (setf device (cairo:script-create path))))
@@ -279,4 +279,4 @@
 ;;;     cairo_surface_map_to_image
 ;;;     cairo_surface_unmap_image
 
-;;; 2024-1-13
+;;; 2026-09-13

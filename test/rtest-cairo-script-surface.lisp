@@ -16,7 +16,7 @@
 ;;;     cairo:with-script-surface
 
 (test cairo-with-script-surface
-  (let ((path (sys-path "out/output.script"))
+  (let ((path (glib-sys:sys-path "test/out/output.script"))
         (width 200)
         (height 200))
     (cairo:with-script-surface (surface path :color width height)
@@ -34,7 +34,7 @@
 ;;;     cairo_script_create
 
 (test cairo-script-create
-  (let ((path (sys-path "out/output.script"))
+  (let ((path (glib-sys:sys-path "test/out/output.script"))
         (device nil))
     (is (cffi:pointerp (setf device (cairo:script-create path))))
     (is (eq :success (cairo:device-status device)))
@@ -50,7 +50,7 @@
 ;;;     cairo_script_from_recording_surface
 
 (test cairo-script-from-recording-surface
-  (let* ((path (sys-path "out/output.script"))
+  (let* ((path (glib-sys:sys-path "test/out/output.script"))
          ;; Create the recording surface
          (surface (cairo:recording-surface-create :color))
          (script (cairo:script-create path)))
@@ -70,7 +70,7 @@
 ;;;     cairo_script_set_mode
 
 (test cairo-script-mode
-  (let ((path (sys-path "out/output.script"))
+  (let ((path (glib-sys:sys-path "test/out/output.script"))
         (device nil))
     (is (cffi:pointerp (setf device (cairo:script-create path))))
     (is (eq :script (cairo:device-type device)))
@@ -82,7 +82,7 @@
 ;;;     cairo_script_surface_create
 
 (test cairo-script-surface-create
-  (let ((path (sys-path "out/output.script"))
+  (let ((path (glib-sys:sys-path "test/out/output.script"))
         (device nil)
         (surface nil))
     (is (cffi:pointerp (setf device (cairo:script-create path))))
@@ -99,7 +99,7 @@
 ;;;     cairo_script_surface_create_for_target
 
 (test cairo-script-surface-create-for-target
-  (let* ((path (sys-path "out/output.script"))
+  (let* ((path (glib-sys:sys-path "test/out/output.script"))
          (script (cairo:script-create path))
          (proxy nil))
     (cairo:with-image-surface (target :argb32 100 100)
@@ -112,16 +112,16 @@
         (is-false (cairo:surface-show-page proxy))
         ;; Write the image into a file
         (cairo:surface-write-to-png (cairo:target context)
-                                    (sys-path "out/ouput.png"))
+                                    (glib-sys:sys-path "test/out/ouput.png"))
         (is-false (cairo:surface-destroy proxy))
         (is-false (cairo:device-destroy script))))))
 
 ;;;     cairo_script_write_comment
 
 (test cairo-script-write-comment
-  (let ((path (sys-path "out/output.script")))
+  (let ((path (glib-sys:sys-path "test/out/output.script")))
     (cairo:with-script-surface (surface path :color 200 100)
       (is-false (cairo:script-write-comment (cairo:surface-device surface)
                                             "Comment")))))
 
-;;; 2024-1-13
+;;; 2026-09-13

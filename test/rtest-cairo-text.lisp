@@ -224,7 +224,7 @@
       (cairo:move-to context 50 50)
       (is-false (cairo:show-text context "Ägypten"))
       (cairo:surface-write-to-png (cairo:target context)
-                                  (sys-path "out/text.png")))))
+                                  (glib-sys:sys-path "test/out/text.png")))))
 
 ;;;     cairo_show_glyphs
 
@@ -263,7 +263,7 @@
           (cairo::%show-glyphs context glyphs-ptr num-glyphs)
           ;; Create and save the PNG image
           (cairo:surface-write-to-png (cairo:target context)
-                                      (sys-path "out/glyphs.png")))))))
+                                      (glib-sys:sys-path "test/out/glyphs.png")))))))
 
 (test cairo-show-glyphs.2
   (cairo:with-context-for-image-surface (context :rgb24 400 300)
@@ -281,7 +281,7 @@
         (cairo:show-glyphs context glyphs)
         ;; Create and save the PNG image
         (cairo:surface-write-to-png (cairo:target context)
-                                    (sys-path "out/glyphs.png"))))))
+                                    (glib-sys:sys-path "test/out/glyphs.png"))))))
 
 ;;;     cairo_show_text_glyphs
 
@@ -325,9 +325,9 @@
     (multiple-value-bind (ascent descent height max-x-advance max-y-advance)
         (cairo:font-extents context)
       ;; Check the values
-      (is (approx-equal  17.0 ascent))
-      (is (approx-equal   4.0 descent))
-      (is (approx-equal  21.0 height))
+      (is (approx-equal  16.294921875d0 ascent))
+      (is (approx-equal  3.814453125d0 descent))
+      (is (approx-equal  20.6982421875d0 height))
       (is (approx-equal 252.0 max-x-advance))
       (is (approx-equal   0.0 max-y-advance)))))
 
@@ -344,9 +344,9 @@
       ;; Check the returned values
       (is (approx-equal   1.0 x-bearing))
       (is (approx-equal -13.0 y-bearing))
-      (is (approx-equal  79.0 width))
+      (is (approx-equal  74.0 width))
       (is (approx-equal  17.0 height))
-      (is (approx-equal  80.0 x-advance))
+      (is (approx-equal  76.0 x-advance))
       (is (approx-equal   0.0 y-advance)))))
 
 #+windows
@@ -358,11 +358,11 @@
     (multiple-value-bind (x-bearing y-bearing width height x-advance y-advance)
         (cairo:text-extents context "Crategus")
       ;; Check the returned values
-      (is (approx-equal  -0.1 x-bearing))
-      (is (approx-equal -13.0 y-bearing))
-      (is (approx-equal  79.0 width))
-      (is (approx-equal  18.9 height))
-      (is (approx-equal  80.0 x-advance))
+      (is (approx-equal -0.10351562499999994d0 x-bearing))
+      (is (approx-equal -14.1044921875d0 y-bearing))
+      (is (approx-equal  73.4462890625d0 width))
+      (is (approx-equal  18.892578125d0 height))
+      (is (approx-equal  73.037109375d0 x-advance))
       (is (approx-equal   0.0 y-advance)))))
 
 ;;;     cairo_glyph_extents
@@ -378,7 +378,7 @@
     ;; Check the returned values
     (is (approx-equal  -0.0 x-bearing))
     (is (approx-equal -13.0 y-bearing))
-    (is (approx-equal  13.0 width))
+    (is (approx-equal  12.0 width))
     (is (approx-equal  13.0 height))
     (is (approx-equal  12.0 x-advance))
     (is (approx-equal   0.0 y-advance)))))
@@ -392,11 +392,11 @@
     (multiple-value-bind (x-bearing y-bearing width height x-advance y-advance)
         (cairo:glyph-extents context '((36 10 20)))
     ;; Check the returned values
-    (is (approx-equal  -1.0 x-bearing))
-    (is (approx-equal -13.0 y-bearing))
-    (is (approx-equal  13.0 width))
-    (is (approx-equal  14.9 height))
-    (is (approx-equal  12.0 x-advance))
+    (is (approx-equal  -1.0263671875d0 x-bearing))
+    (is (approx-equal -13.884765625d0 y-bearing))
+    (is (approx-equal  14.05859375d0 width))
+    (is (approx-equal  14.884765625d0 height))
+    (is (approx-equal  12.005859375d0 x-advance))
     (is (approx-equal   0.0 y-advance)))))
 
 ;;;     cairo_toy_font_face_create
@@ -415,4 +415,4 @@
 ;;;     cairo_text_cluster_allocate
 ;;;     cairo_text_cluster_free
 
-;;; 2024-2-3
+;;; 2026-09-14

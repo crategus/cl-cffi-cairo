@@ -18,7 +18,7 @@
 ;;;     cairo_ps_surface_create
 
 (test cairo-ps-surface-create.1
-  (let ((path (sys-path "out/output.ps"))
+  (let ((path (glib-sys:sys-path "test/out/output.ps"))
         (width 100)
         (height 100)
         (surface nil))
@@ -39,7 +39,7 @@
     (is-false (cairo:surface-destroy surface))))
 
 (test cairo-ps-surface-create.3
-  (let ((path (sys-path "out/output.ps"))
+  (let ((path (glib-sys:sys-path "test/out/output.ps"))
         (width 100)
         (height 100)
         (surface nil))
@@ -98,7 +98,7 @@
 
 ;; The example from the documentation
 (test cairo-ps-surface-dsc-comment
-  (let* ((path (sys-path "out/comment.ps"))
+  (let* ((path (glib-sys:sys-path "test/out/comment.ps"))
          (width 100) (height 200)
          (surface (cairo:ps-surface-create path width height)))
     ;; Create a context for the surface
@@ -130,4 +130,4 @@
       (cairo:show-page context))
     (cairo:surface-destroy surface)))
 
-;;; 2024-1-14
+;;; 2026-09-13

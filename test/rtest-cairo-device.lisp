@@ -27,7 +27,7 @@
 ;;;     cairo_device_get_reference_count
 
 (test cairo-device-reference/destroy
-  (let* ((path (sys-path "out/tmp.script"))
+  (let* ((path (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create path)))
     (is (cffi:pointerp script))
     (is (eq :script (cairo:device-type script)))
@@ -46,14 +46,14 @@
 
 ;; no device for pdf surface
 (test cairo-device-reference/destroy.2
-  (let* ((path (sys-path "out/tmp.pdf"))
+  (let* ((path (glib-sys:sys-path "test/out/tmp.pdf"))
          (surface (cairo:pdf-surface-create path 100 150)))
     (is-false (cairo:surface-device surface))
     (is-false (cairo:surface-destroy surface))))
 
 ;; Example with device for script surface
 (test cairo-device-reference/destroy.3
-  (let* ((filename (sys-path "out/tmp.script"))
+  (let* ((filename (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create filename))
          (surface (cairo:script-surface-create script :color 100 150)))
     (is (cffi:pointerp script))
@@ -67,7 +67,7 @@
 ;;;     cairo_device_flush
 
 (test cairo-device-status/finish/flush
-  (let* ((filename (sys-path "out/tmp.script"))
+  (let* ((filename (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create filename))
          (surface (cairo:script-surface-create script :color 100 150)))
     (is (cffi:pointerp script))
@@ -82,14 +82,14 @@
 ;;;     cairo_device_get_type
 
 (test cairo-device-type.1
-  (let* ((filename (sys-path "out/tmp.script"))
+  (let* ((filename (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create filename)))
     (is (cffi:pointerp script))
     (is (eq :script (cairo:device-type script)))
     (is-false (cairo:device-destroy script))))
 
 (test cairo-device-type.2
-  (let* ((filename (sys-path "out/tmp.script"))
+  (let* ((filename (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create filename))
          (surface (cairo:script-surface-create script :color 100 150)))
     (is (cffi:pointerp script))
@@ -106,7 +106,7 @@
 ;;;     cairo_device_release
 
 (test cairo-device-acquire/release
-  (let* ((filename (sys-path "out/tmp.script"))
+  (let* ((filename (glib-sys:sys-path "test/out/tmp.script"))
          (script (cairo:script-create filename))
          (surface (cairo:script-surface-create script :color 100 150)))
     ;; Acquire the device
@@ -130,4 +130,4 @@
 ;;;     cairo_device_observer_print ()
 ;;;     cairo_device_observer_stroke_elapsed ()
 
-;;; 2024-2-11
+;;; 2026-09-13

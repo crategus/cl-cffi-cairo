@@ -56,7 +56,7 @@
 ;;;     cairo:with-pdf-surface
 
 (test cairo-with-pdf-surface
-  (let ((path (sys-path "out/pdf-surface.pdf")))
+  (let ((path (glib-sys:sys-path "test/out/pdf-surface.pdf")))
     (cairo:with-pdf-surface (surface path 100 200)
       (is (eq :success (cairo:surface-status surface)))
       (is (eq :pdf (cairo:surface-type surface)))
@@ -66,7 +66,7 @@
 ;;;     cairo:with-context-for-pdf-surface
 
 (test cairo-with-context-for-pdf-surface
-  (let ((path (sys-path "out/pdf-surface.pdf")))
+  (let ((path (glib-sys:sys-path "test/out/pdf-surface.pdf")))
     (cairo:with-context-for-pdf-surface (context path 100 200)
       (is (eq :success (cairo:surface-status (cairo:target context))))
       (is (eq :pdf (cairo:surface-type (cairo:target context))))
@@ -77,7 +77,7 @@
 ;;;     cairo_pdf_surface_create
 
 (test cairo-pdf-surface-create
-  (let* ((path (sys-path "out/pdf-surface.pdf"))
+  (let* ((path (glib-sys:sys-path "test/out/pdf-surface.pdf"))
          (surface (cairo:pdf-surface-create path 200 100)))
     (is (eq :success (cairo:surface-status surface)))
     (is (eq :pdf (cairo:surface-type surface)))
@@ -116,4 +116,4 @@
 ;;;     cairo_pdf_surface_set_page_label
 ;;;     cairo_pdf_surface_set_thumbnail_size
 
-;;; 2024-1-13
+;;; 2026-09-13
